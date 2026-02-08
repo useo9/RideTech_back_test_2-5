@@ -12,16 +12,18 @@
 /* ANSWER HERE */
 UPDATE users u
 SET status = 'inactive'
-WHERE NOT EXISTS (
-  SELECT 1
-  FROM orders o
-  JOIN order_items oi ON oi.order_id = o.id
-  WHERE o.user_id = u.id
-    AND o.order_date >= '2025-02-13'
-);
+WHERE u.status <> 'inactive'
+  AND NOT EXISTS (
+    SELECT 1
+    FROM orders o
+    WHERE o.user_id = u.id
+      AND o.order_date >= DATE_SUB(CURDATE(), INTERVAL 180 DAY)
+  );
+
 
 -- 確認用出力（更新後のステータスが inactive のユーザー一覧）
 SELECT id, name, status
 FROM users
 WHERE status = 'inactive'
-ORDER BY id ;
+ORDER BY id ASC
+LIMIT 50;
