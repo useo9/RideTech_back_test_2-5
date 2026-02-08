@@ -9,3 +9,12 @@
 -- 注意: 先に DDL/テストデータを投入し、対象DBを USE 済みであること。
 
 /* ANSWER HERE */
+SELECT u.id AS user_id, o.id AS last_order_id, o.order_date AS last_order_date, o.total_amount AS last_total_amount
+FROM users u
+JOIN orders o ON u.id = o.user_id
+WHERE o.order_date = (
+    SELECT MAX(order_date)
+    FROM orders
+    WHERE user_id = u.id
+)
+ORDER BY u.id;

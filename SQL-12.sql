@@ -8,3 +8,9 @@
 -- 注意: 先に DDL/テストデータを投入し、対象DBを USE 済みであること。
 
 /* ANSWER HERE */
+SELECT u.id AS user_id, u.name AS user_name, COUNT(o.id) AS order_count
+FROM users u
+LEFT JOIN orders o ON u.id = o.user_id AND YEAR(o.order_date) = 2024
+GROUP BY u.id
+ORDER BY order_count DESC, u.id ASC
+LIMIT 5;

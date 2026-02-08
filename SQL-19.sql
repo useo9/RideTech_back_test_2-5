@@ -10,11 +10,18 @@
 -- 安全策: 同じ WHERE 条件で事前に SELECT 件数確認を推奨（誤更新・誤削除防止）。
 
 /* ANSWER HERE */
-
+UPDATE users u
+SET status = 'inactive'
+WHERE NOT EXISTS (
+  SELECT 1
+  FROM orders o
+  JOIN order_items oi ON oi.order_id = o.id
+  WHERE o.user_id = u.id
+    AND o.order_date >= '2025-02-13'
+);
 
 -- 確認用出力（更新後のステータスが inactive のユーザー一覧）
 SELECT id, name, status
 FROM users
 WHERE status = 'inactive'
-ORDER BY id ASC
-LIMIT 50;
+ORDER BY id ;

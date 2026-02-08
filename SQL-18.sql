@@ -9,3 +9,8 @@
 -- 注意: 先に DDL/テストデータを投入し、対象DBを USE 済みであること。
 
 /* ANSWER HERE */
+SELECT DATE_FORMAT(created_at, '%Y-%m-%d %H:00') AS hour, COUNT(*) AS count
+FROM logs
+WHERE level = 'error'
+GROUP BY hour
+ORDER BY hour;
